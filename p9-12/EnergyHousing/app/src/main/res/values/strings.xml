@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">ЕкоДім</string>
+    <string name="complex_name">ЖК «ЕкоДім»</string>
+    <string name="complex_subtitle">Енергоефективний житловий комплекс</string>
+    <string name="hello_world">Привіт, світе! Вітаємо в ЖК «ЕкоДім»</string>
+    <string name="building_image_desc">Будинок із сонячними панелями</string>
+</resources>

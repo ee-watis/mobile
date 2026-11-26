@@ -1,0 +1,187 @@
+package ua.kpi.energyhousing
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import ua.kpi.energyhousing.pr1.Pr1Advanced
+import ua.kpi.energyhousing.pr1.Pr1Basic
+import ua.kpi.energyhousing.pr1.Pr1Medium
+import ua.kpi.energyhousing.pr2.Pr2Advanced
+import ua.kpi.energyhousing.pr2.Pr2Basic
+import ua.kpi.energyhousing.pr2.Pr2Medium
+import ua.kpi.energyhousing.pr3.Pr3Advanced
+import ua.kpi.energyhousing.pr3.Pr3Basic
+import ua.kpi.energyhousing.pr3.Pr3Medium
+import ua.kpi.energyhousing.pr4.Pr4Advanced
+import ua.kpi.energyhousing.pr4.Pr4Basic
+import ua.kpi.energyhousing.pr4.Pr4Medium
+import ua.kpi.energyhousing.pr5.Pr5Advanced
+import ua.kpi.energyhousing.pr5.Pr5Basic
+import ua.kpi.energyhousing.pr5.Pr5Medium
+import ua.kpi.energyhousing.pr6.Pr6Advanced
+import ua.kpi.energyhousing.pr6.Pr6Basic
+import ua.kpi.energyhousing.pr6.Pr6Medium
+import ua.kpi.energyhousing.pr7.advanced.ui.Pr7Advanced
+import ua.kpi.energyhousing.pr7.basic.Pr7Basic
+import ua.kpi.energyhousing.pr7.medium.Pr7Medium
+import ua.kpi.energyhousing.pr8.Pr8Advanced
+import ua.kpi.energyhousing.pr8.Pr8Basic
+import ua.kpi.energyhousing.pr8.Pr8Medium
+import ua.kpi.energyhousing.pr9.Pr9Advanced
+import ua.kpi.energyhousing.pr9.Pr9Basic
+import ua.kpi.energyhousing.pr9.Pr9Medium
+import ua.kpi.energyhousing.pr10.Pr10Advanced
+import ua.kpi.energyhousing.pr10.Pr10Basic
+import ua.kpi.energyhousing.pr10.Pr10Medium
+import ua.kpi.energyhousing.pr11.Pr11Advanced
+import ua.kpi.energyhousing.pr11.Pr11Basic
+import ua.kpi.energyhousing.pr11.Pr11Medium
+import ua.kpi.energyhousing.pr12.Pr12Advanced
+import ua.kpi.energyhousing.pr12.Pr12Basic
+import ua.kpi.energyhousing.pr12.Pr12Medium
+import ua.kpi.energyhousing.ui.common.DisplayModeSelector
+import ua.kpi.energyhousing.ui.theme.EnergyHousingTheme
+
+/**
+ * Єдина Activity застосунку – точка входу. Через setContent вона
+ * передає керування Jetpack Compose і більше не працює з XML-розмітками.
+ */
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            EnergyHousingTheme {
+                EnergyHousingApp()
+            }
+        }
+    }
+}
+
+/**
+ * Кореневий composable: зверху заголовок і перемикач ПР/рівня,
+ * нижче – екран обраного завдання. Стан вибору зберігається через
+ * rememberSaveable, тому не скидається при повороті екрана.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EnergyHousingApp(
+    initialPractice: Practice = Practice.PR9,
+    initialLevel: Level = Level.BASIC,
+) {
+    var practice by rememberSaveable { mutableStateOf(initialPractice) }
+    var level by rememberSaveable { mutableStateOf(initialLevel) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("ЕкоДім · ${practice.title}", style = MaterialTheme.typography.titleMedium) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+            )
+        },
+    ) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            DisplayModeSelector(
+                practice = practice,
+                level = level,
+                onPracticeChange = { practice = it },
+                onLevelChange = { level = it },
+            )
+            // Вибір екрана залежно від стану: Compose перемалює лише цю частину
+            PracticeScreen(practice, level)
+        }
+    }
+}
+
+/** Відображає екран для пари (заняття, рівень). */
+@Composable
+fun PracticeScreen(practice: Practice, level: Level) {
+    when (practice) {
+        Practice.PR1 -> when (level) {
+            Level.BASIC -> Pr1Basic()
+            Level.MEDIUM -> Pr1Medium()
+            Level.ADVANCED -> Pr1Advanced()
+        }
+        Practice.PR2 -> when (level) {
+            Level.BASIC -> Pr2Basic()
+            Level.MEDIUM -> Pr2Medium()
+            Level.ADVANCED -> Pr2Advanced()
+        }
+        Practice.PR3 -> when (level) {
+            Level.BASIC -> Pr3Basic()
+            Level.MEDIUM -> Pr3Medium()
+            Level.ADVANCED -> Pr3Advanced()
+        }
+        Practice.PR4 -> when (level) {
+            Level.BASIC -> Pr4Basic()
+            Level.MEDIUM -> Pr4Medium()
+            Level.ADVANCED -> Pr4Advanced()
+        }
+        Practice.PR5 -> when (level) {
+            Level.BASIC -> Pr5Basic()
+            Level.MEDIUM -> Pr5Medium()
+            Level.ADVANCED -> Pr5Advanced()
+        }
+        Practice.PR6 -> when (level) {
+            Level.BASIC -> Pr6Basic()
+            Level.MEDIUM -> Pr6Medium()
+            Level.ADVANCED -> Pr6Advanced()
+        }
+        Practice.PR7 -> when (level) {
+            Level.BASIC -> Pr7Basic()
+            Level.MEDIUM -> Pr7Medium()
+            Level.ADVANCED -> Pr7Advanced()
+        }
+        Practice.PR8 -> when (level) {
+            Level.BASIC -> Pr8Basic()
+            Level.MEDIUM -> Pr8Medium()
+            Level.ADVANCED -> Pr8Advanced()
+        }
+        Practice.PR9 -> when (level) {
+            Level.BASIC -> Pr9Basic()
+            Level.MEDIUM -> Pr9Medium()
+            Level.ADVANCED -> Pr9Advanced()
+        }
+        Practice.PR10 -> when (level) {
+            Level.BASIC -> Pr10Basic()
+            Level.MEDIUM -> Pr10Medium()
+            Level.ADVANCED -> Pr10Advanced()
+        }
+        Practice.PR11 -> when (level) {
+            Level.BASIC -> Pr11Basic()
+            Level.MEDIUM -> Pr11Medium()
+            Level.ADVANCED -> Pr11Advanced()
+        }
+        Practice.PR12 -> when (level) {
+            Level.BASIC -> Pr12Basic()
+            Level.MEDIUM -> Pr12Medium()
+            Level.ADVANCED -> Pr12Advanced()
+        }
+    }
+}
+
+@Preview(showBackground = true, widthDp = 400, heightDp = 800)
+@Composable
+private fun AppPreview() {
+    EnergyHousingTheme { EnergyHousingApp() }
+}
