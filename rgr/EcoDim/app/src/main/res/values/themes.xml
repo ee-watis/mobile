@@ -1,0 +1,4 @@
+<resources>
+    <color name="ic_launcher_background">#2E7D32</color>
+    <style name="Theme.EcoDim" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
