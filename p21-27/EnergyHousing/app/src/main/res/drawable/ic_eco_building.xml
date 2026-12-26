@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Векторне зображення: житловий будинок з сонячними панелями та листком -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp" android:height="160dp"
+    android:viewportWidth="240" android:viewportHeight="160">
+    <!-- небо -->
+    <path android:fillColor="#E3F2FD" android:pathData="M0,0h240v160h-240z"/>
+    <!-- сонце -->
+    <path android:fillColor="#FFC107" android:pathData="M205,30m-16,0a16,16 0,1 1,32 0a16,16 0,1 1,-32 0"/>
+    <!-- газон -->
+    <path android:fillColor="#81C784" android:pathData="M0,140h240v20h-240z"/>
+    <!-- лівий корпус -->
+    <path android:fillColor="#ECEFF1" android:pathData="M30,60h70v80h-70z"/>
+    <path android:strokeColor="#90A4AE" android:strokeWidth="2" android:pathData="M30,60h70v80h-70z"/>
+    <!-- правий корпус (вищий) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M110,40h80v100h-80z"/>
+    <path android:strokeColor="#90A4AE" android:strokeWidth="2" android:pathData="M110,40h80v100h-80z"/>
+    <!-- сонячні панелі на дахах -->
+    <path android:fillColor="#1565C0" android:pathData="M34,52l14,-10h20l-14,10z"/>
+    <path android:fillColor="#1565C0" android:pathData="M64,52l14,-10h20l-14,10z"/>
+    <path android:fillColor="#1565C0" android:pathData="M114,32l14,-10h22l-14,10z"/>
+    <path android:fillColor="#1565C0" android:pathData="M148,32l14,-10h22l-14,10z"/>
+    <!-- вікна лівого корпусу -->
+    <path android:fillColor="#4FC3F7" android:pathData="M40,70h14v12h-14zM76,70h14v12h-14zM40,92h14v12h-14zM76,92h14v12h-14z"/>
+    <path android:fillColor="#4E342E" android:pathData="M58,118h14v22h-14z"/>
+    <!-- вікна правого корпусу -->
+    <path android:fillColor="#4FC3F7" android:pathData="M120,50h16v12h-16zM164,50h16v12h-16zM120,72h16v12h-16zM164,72h16v12h-16zM120,94h16v12h-16zM164,94h16v12h-16z"/>
+    <path android:fillColor="#4E342E" android:pathData="M142,116h16v24h-16z"/>
+    <!-- зелений листок як символ енергоефективності -->
+    <path android:fillColor="#2E7D32" android:pathData="M212,138c0,-24 -14,-38 -14,-38c-14,10 -20,26 -12,38c6,8 18,6 26,0z"/>
+    <path android:strokeColor="#C8E6C9" android:strokeWidth="1.5" android:pathData="M200,104l8,32"/>
+</vector>

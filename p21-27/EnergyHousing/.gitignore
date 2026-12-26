@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+# Ключ підпису і паролі ніколи не потрапляють у репозиторій
+keystore.properties
+*.jks
+*.keystore
